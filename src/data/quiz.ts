@@ -76,7 +76,7 @@ const es: Quiz = {
         { id: 'precio', label: 'Pensé que era muy caro', note: 'Cotizamos según lo que tu negocio necesita y lo dejamos por escrito, sin sorpresas. Puedes crecer por etapas.' },
         { id: 'empezar', label: 'No sé por dónde empezar', note: 'Te guiamos: con tu logo, unas fotos y tus datos ya podemos empezar.' },
         { id: 'intento', label: 'Ya lo intenté y no funcionó', note: 'Esta vez la página queda a tu nombre, con tu dominio, y te enseñamos a usarla.' },
-        { id: 'tiempo', label: 'No tengo tiempo de actualizarla', note: 'Te dejamos un panel sencillo para el celular, o la actualizamos nosotros con el soporte mensual.' },
+        { id: 'tiempo', label: 'No tengo tiempo de actualizarla', note: 'Los catálogos y las reservas traen un panel sencillo para el celular; si no quieres tocarla, la actualizamos nosotros con el soporte mensual.' },
       ],
     },
     {
@@ -133,7 +133,7 @@ const en: Quiz = {
         { id: 'precio', label: 'I thought it was too expensive', note: 'We quote for what your business needs and put it in writing, no surprises. You can grow in stages.' },
         { id: 'empezar', label: 'I don’t know where to start', note: 'We guide you: with your logo, a few photos and your details we can get started.' },
         { id: 'intento', label: 'I tried before and it didn’t work', note: 'This time the site is in your name, on your domain, and we teach you how to use it.' },
-        { id: 'tiempo', label: 'I don’t have time to update it', note: 'You get a simple dashboard for your phone, or we update it for you with monthly support.' },
+        { id: 'tiempo', label: 'I don’t have time to update it', note: 'Catalogs and bookings come with a simple dashboard for your phone; if you would rather not touch it, we update it for you with monthly support.' },
       ],
     },
     {

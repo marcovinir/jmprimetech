@@ -10,6 +10,8 @@ const ELEMENTOS = /\b(agua|tierra|fuego|aire|water|earth|fire|air)\b/i;
 const UBICACION = /Alajuela|Costa Rica/i;
 // Todo se cotiza con el cliente: ningún precio en el sitio.
 const PRECIO = /₡|\bcolones\b|\bDesde ₡/i;
+// En el texto visible tampoco van montos en dólares ni porcentajes de pago.
+const MONTO = /\$\s?\d|\d+\s?%|\bUSD\b/i;
 // El socio no aparece por nombre ni por su cuenta.
 const AMIGO = /julou1705/i;
 const CERRO = /Cerro El Encanto|Encanto Ventura/i;
@@ -26,7 +28,8 @@ const decode = s => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;
 
 function visibleText(html) {
   const body = html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ');
-  const attrs = [...body.matchAll(/\s(?:alt|title|content|aria-label)="([^"]*)"/gi)].map(m => m[1]);
+  // data-quiz lleva los textos del quiz como JSON: también se revisan.
+  const attrs = [...body.matchAll(/\s(?:alt|title|content|aria-label|data-quiz)="([^"]*)"/gi)].map(m => m[1]);
   return decode(body.replace(/<[^>]+>/g, ' ') + ' ' + attrs.join(' '));
 }
 
@@ -50,6 +53,8 @@ for (const file of htmlFiles(DIST)) {
   // El HTML completo incluye el JSON del quiz: ahí tampoco puede haber precios.
   const precio = html.match(PRECIO);
   if (precio) problems.push(`${where}: muestra un precio ("${precio[0]}")`);
+  const monto = text.match(MONTO);
+  if (monto) problems.push(`${where}: muestra un monto o porcentaje ("${monto[0]}")`);
   if (AMIGO.test(html)) problems.push(`${where}: menciona la cuenta del socio`);
   if (CERRO.test(html)) problems.push(`${where}: menciona Cerro El Encanto`);
 

@@ -50,3 +50,10 @@ test('sin emojis ni palabras técnicas', () => {
   expect(texto).not.toMatch(/\p{Extended_Pictographic}/u);
   expect(texto).not.toMatch(/\b(React|Django|API|backend|frontend)\b/i);
 });
+
+test('la nota de «no tengo tiempo» no promete un panel a todos los servicios', () => {
+  for (const l of ['es', 'en'] as const) {
+    const nota = quiz[l].questions.find(p => p.id === 'freno')!.options.find(o => o.id === 'tiempo')!.note!;
+    expect(nota).toMatch(/catálogo|reservas|catalog|booking/i);
+  }
+});
