@@ -1,6 +1,6 @@
 # JM PrimeTech
 
-Sitio de la marca JM PrimeTech: páginas web para negocios pequeños. Publicado en <https://jmprimetech.marcovinir.dev/> (español) y `/en/` (inglés).
+Sitio de la marca JM PrimeTech: páginas web y sistemas a la medida. Publicado en <https://jmprimetech.marcovinir.dev/> (español) y `/en/` (inglés).
 
 Astro 7, sin backend. El contacto es por WhatsApp y todo se cotiza con el cliente: el sitio no muestra precios.
 

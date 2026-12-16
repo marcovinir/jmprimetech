@@ -15,6 +15,7 @@ export type Servicio = {
   featured?: boolean;
 };
 export type Paso = { title: string; text: string };
+export type Garantia = { icon: 'celular' | 'dominio' | 'contrato' | 'aprender'; title: string; text: string };
 export type PreguntaFrecuente = { q: string; a: string };
 
 export type Servicios = {
@@ -25,7 +26,7 @@ export type Servicios = {
   lead: string;
   ctaWhatsapp: string;
   ctaServicios: string;
-  trust: string[];
+  trust: Garantia[];
   serviciosTitle: string;
   serviciosLead: string;
   timeLabel: string;
@@ -50,20 +51,20 @@ export type Servicios = {
 
 const es: Servicios = {
   meta: {
-    title: 'JM PrimeTech · Páginas web para negocios pequeños',
-    description: 'Páginas web, catálogos con WhatsApp y sistemas de reservas para negocios pequeños. Cotización por escrito, entrega por etapas y capacitación.',
+    title: 'JM PrimeTech · Páginas web y sistemas a la medida',
+    description: 'Diseñamos páginas web, tiendas y catálogos con WhatsApp, sistemas de reservas y software a la medida. Cotización por escrito, entrega por etapas y capacitación.',
   },
   nav: { servicios: 'Servicios', trabajos: 'Trabajos', contacto: 'Contacto' },
-  kicker: 'Páginas web para negocios pequeños',
+  kicker: 'Páginas web y sistemas a la medida',
   title: 'Tu negocio en internet, listo para recibir clientes por WhatsApp.',
-  lead: 'Hacemos páginas web, catálogos y sistemas sencillos para negocios pequeños. Te explicamos todo sin palabras técnicas, cotizamos según lo que necesitas y te ayudamos a usarlo.',
+  lead: 'Diseñamos y desarrollamos páginas web, catálogos, sistemas de reservas y software a la medida para empresas, emprendimientos y profesionales. Te explicamos todo sin palabras técnicas, cotizamos según lo que necesitas y te acompañamos después de publicar.',
   ctaWhatsapp: 'Cotizar por WhatsApp',
   ctaServicios: 'Ver servicios',
   trust: [
-    'Se ve bien en el celular',
-    'El dominio y la página quedan a tu nombre',
-    'Cotización por escrito',
-    'Te enseñamos a actualizarla',
+    { icon: 'celular', title: 'Hecha para el celular', text: 'Se ve bien en teléfono, tablet y computadora.' },
+    { icon: 'dominio', title: 'Todo a tu nombre', text: 'El dominio y la página quedan a tu nombre.' },
+    { icon: 'contrato', title: 'Cotización por escrito', text: 'Sabes qué incluye y cuándo se entrega.' },
+    { icon: 'aprender', title: 'Te enseñamos a usarla', text: 'Y seguimos disponibles después de publicar.' },
   ],
   serviciosTitle: 'Servicios',
   serviciosLead: 'Cada trabajo se cotiza según lo que necesites, siempre por escrito y antes de empezar.',
@@ -156,20 +157,20 @@ const es: Servicios = {
 
 const en: Servicios = {
   meta: {
-    title: 'JM PrimeTech · Websites for small businesses',
-    description: 'Websites, WhatsApp catalogs and booking systems for small businesses. Written quotes, delivery in stages and training included.',
+    title: 'JM PrimeTech · Websites and custom systems',
+    description: 'We design websites, shops and WhatsApp catalogs, booking systems and custom software. Written quotes, delivery in stages and training included.',
   },
   nav: { servicios: 'Services', trabajos: 'Work', contacto: 'Contact' },
-  kicker: 'Websites for small businesses',
+  kicker: 'Websites and custom systems',
   title: 'Your business online, ready to get customers on WhatsApp.',
-  lead: 'We build websites, catalogs and simple systems for small businesses. We explain everything without technical jargon, quote for what you actually need and help you use it.',
+  lead: 'We design and build websites, catalogs, booking systems and custom software for companies, startups and professionals. We explain everything without technical jargon, quote for what you actually need and stay with you after launch.',
   ctaWhatsapp: 'Get a quote on WhatsApp',
   ctaServicios: 'See services',
   trust: [
-    'Looks great on phones',
-    'The domain and the site are yours',
-    'Written quote',
-    'We teach you how to update it',
+    { icon: 'celular', title: 'Built for phones', text: 'Looks great on phones, tablets and computers.' },
+    { icon: 'dominio', title: 'Everything in your name', text: 'The domain and the site are yours.' },
+    { icon: 'contrato', title: 'Written quote', text: 'You know what is included and when it is delivered.' },
+    { icon: 'aprender', title: 'We teach you to use it', text: 'And we stay available after launch.' },
   ],
   serviciosTitle: 'Services',
   serviciosLead: 'Every project is quoted for what you need, always in writing and before we start.',
@@ -182,7 +183,7 @@ const en: Servicios = {
     {
       id: 'pagina',
       name: 'A website for your business',
-      forWho: 'For small businesses, services and professionals who want to show up on Google and stop relying only on social media.',
+      forWho: 'For businesses, services and professionals who want to show up on Google and stop relying only on social media.',
       includes: [
         'One page with your services, photos, opening hours and location on the map.',
         'A WhatsApp button so customers can message you with one tap.',

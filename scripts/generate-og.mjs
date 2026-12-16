@@ -6,8 +6,8 @@ import { readFileSync, mkdirSync } from 'node:fs';
 const logo = readFileSync('src/assets/marca/logo.png').toString('base64');
 const fuente = readFileSync('node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2').toString('base64');
 const TEXTOS = {
-  es: { titulo: 'Páginas web para negocios pequeños', sub: 'Catálogos con WhatsApp, reservas en línea y sistemas a la medida.' },
-  en: { titulo: 'Websites for small businesses', sub: 'WhatsApp catalogs, online bookings and custom systems.' },
+  es: { titulo: 'Páginas web y sistemas a la medida', sub: 'Tiendas, catálogos con WhatsApp, reservas en línea y software para tu empresa.' },
+  en: { titulo: 'Websites and custom systems', sub: 'Shops, WhatsApp catalogs, online bookings and software for your business.' },
 };
 
 mkdirSync('public/og', { recursive: true });

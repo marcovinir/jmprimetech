@@ -17,6 +17,13 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const s = servicios[lang];
 const wa = enlaceWhatsapp(s.whatsappText);
+// Íconos de línea (24×24) para las garantías de la portada.
+const ICONOS: Record<string, string> = {
+  celular: '<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/><path d="M9 6.5h6"/>',
+  dominio: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18Z"/>',
+  contrato: '<path d="M14 2.5H7a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7.5Z"/><path d="M14 2.5v5h5"/><path d="m9 14.5 2 2 4-4"/>',
+  aprender: '<path d="m2.5 9 9.5-4.5L21.5 9 12 13.5Z"/><path d="M6.5 11v4.5c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3V11"/><path d="M21.5 9v5"/>',
+};
 ---
 
 <Base title={s.meta.title} description={s.meta.description} lang={lang}>
@@ -32,7 +39,14 @@ const wa = enlaceWhatsapp(s.whatsappText);
             <a class="boton boton-wa" href={wa} target="_blank" rel="noopener">{s.ctaWhatsapp}</a>
             <a class="boton boton-claro" href="#servicios">{s.ctaServicios}</a>
           </div>
-          <ul class="confianza">{s.trust.map(t => <li>{t}</li>)}</ul>
+          <ul class="confianza">
+            {s.trust.map(t => (
+              <li>
+                <span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={ICONOS[t.icon]} /></span>
+                <span><strong>{t.title}</strong>{t.text}</span>
+              </li>
+            ))}
+          </ul>
         </div>
         <div class="vitrina" aria-hidden="true">
           <Image class="pantalla atras" src={garaje} alt="" widths={[480, 760]} sizes="380px" loading="eager" />
@@ -91,9 +105,12 @@ const wa = enlaceWhatsapp(s.whatsappText);
   h1 { font-size: clamp(2.1rem, 5vw, 3.5rem); font-weight: 800; color: var(--marino); }
   .lead { font-size: 1.1rem; color: var(--texto-suave); max-width: 56ch; margin: 0; }
   .ctas { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
-  .confianza { list-style: none; padding: 0; margin: 1.75rem 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem 1.5rem; font-size: .92rem; font-weight: 550; }
-  .confianza li { padding-left: 1.4rem; position: relative; }
-  .confianza li::before { content: ''; position: absolute; left: 0; top: .45em; width: .7rem; height: .7rem; border-radius: 3px; background: var(--electrico); }
+  .confianza { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem 1.75rem; font-size: .88rem; color: var(--texto-suave); }
+  .confianza li { display: flex; align-items: flex-start; gap: .8rem; }
+  .confianza strong { display: block; color: var(--marino); font-size: .95rem; font-weight: 700; margin-bottom: .1rem; }
+  .icono { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; color: var(--electrico); background: linear-gradient(140deg, #fff, var(--electrico-suave)); border: 1px solid #d3e1fb; box-shadow: 0 6px 14px rgb(4 89 224 / .1); transition: transform .25s, background .25s, color .25s; }
+  .icono svg { width: 22px; height: 22px; }
+  .confianza li:hover .icono { transform: translateY(-2px) rotate(-4deg); background: var(--electrico); color: #fff; }
   .anima .texto-portada > * { animation: subir .7s cubic-bezier(.2, .7, .2, 1) both; }
   .anima .texto-portada > :nth-child(2) { animation-delay: .08s; }
   .anima .texto-portada > :nth-child(3) { animation-delay: .16s; }

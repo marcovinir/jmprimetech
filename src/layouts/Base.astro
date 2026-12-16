@@ -16,7 +16,7 @@ const { title, description, lang, pairs = { es: homePath('es'), en: homePath('en
 const url = new URL(Astro.url.pathname, Astro.site);
 // Imagen al compartir el enlace; se genera con scripts/generate-og.mjs.
 const ogImage = new URL(`/og/jmprimetech-${lang}.png`, Astro.site);
-const ogAlt = lang === 'en' ? 'JM PrimeTech, websites for small businesses' : 'JM PrimeTech, páginas web para negocios pequeños';
+const ogAlt = lang === 'en' ? 'JM PrimeTech, websites and custom systems' : 'JM PrimeTech, páginas web y sistemas a la medida';
 ---
 
 <!doctype html>

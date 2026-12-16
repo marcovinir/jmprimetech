@@ -122,3 +122,12 @@ test('con movimiento reducido todo se ve sin animar', async ({ browser }) => {
   expect(op).toBe('1');
   await ctx.close();
 });
+
+test('las garantías de la portada llevan ícono y el pie no habla de negocios pequeños', async ({ page }) => {
+  for (const url of ['/', '/en/']) {
+    await page.goto(url);
+    await expect(page.locator('.confianza li')).toHaveCount(4);
+    await expect(page.locator('.confianza li svg')).toHaveCount(4);
+    await expect(page.locator('body')).not.toContainText(/negocios peque|small business/i);
+  }
+});

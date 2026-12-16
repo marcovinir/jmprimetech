@@ -21,7 +21,7 @@ test('habla como marca, no como Marco', () => {
     expect(s.whatsappText).toBeTruthy();
     expect(s.whatsappServicioText('X')).toContain('X');
   }
-  expect(servicios.es.lead).toMatch(/\b(hacemos|te ayudamos)\b/i);
+  expect(servicios.es.lead).toMatch(/\b(hacemos|desarrollamos|te ayudamos|te acompañamos)\b/i);
   expect(servicios.es.lead).not.toMatch(/\b(hago|te enseño)\b/i);
 });
 
@@ -38,4 +38,20 @@ test('sin emojis ni palabras prohibidas', () => {
   const texto = JSON.stringify(servicios);
   expect(texto).not.toMatch(/\p{Extended_Pictographic}/u);
   expect(texto).not.toMatch(/\b(agua|tierra|fuego|aire|water|earth|fire|air)\b/i);
+});
+
+test('el lema es general: no se limita a negocios pequeños', () => {
+  const todo = JSON.stringify(servicios);
+  expect(todo).not.toMatch(/negocios? peque|small business/i);
+});
+
+test('cada garantía de la portada trae ícono, título y detalle', () => {
+  for (const l of ['es', 'en'] as const) {
+    expect(servicios[l].trust).toHaveLength(4);
+    for (const t of servicios[l].trust) {
+      expect(['celular', 'dominio', 'contrato', 'aprender']).toContain(t.icon);
+      expect(t.title.length).toBeGreaterThan(3);
+      expect(t.text.length).toBeGreaterThan(10);
+    }
+  }
 });
