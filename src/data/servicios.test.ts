@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest';
 import { servicios } from './servicios';
+import { quiz } from './quiz';
 
 const IDS = ['pagina', 'catalogo', 'reservas', 'medida'];
 
@@ -54,4 +55,19 @@ test('cada garantía de la portada trae ícono, título y detalle', () => {
       expect(t.text.length).toBeGreaterThan(10);
     }
   }
+});
+
+test('«¿Puedo actualizarla yo?» aclara que las páginas sencillas se cambian con el mantenimiento', () => {
+  const es = servicios.es.faq.find(f => f.q === '¿Puedo actualizarla yo?')!;
+  const en = servicios.en.faq.find(f => f.q === 'Can I update it myself?')!;
+  expect(es.a).not.toMatch(/^Sí\./);
+  expect(es.a).toMatch(/mantenimiento/);
+  expect(es.a).toMatch(/sencilla/);
+  expect(en.a).not.toMatch(/^Yes\./);
+  expect(en.a).toMatch(/maintenance/);
+});
+
+test('nada promete que el cliente actualiza cualquier página por su cuenta', () => {
+  const todo = JSON.stringify(servicios) + JSON.stringify(quiz);
+  expect(todo).not.toMatch(/enseñamos a usarla y actualizarla|teach you how to use and update it/);
 });
