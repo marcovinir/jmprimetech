@@ -76,6 +76,11 @@ test.describe('sin JavaScript', () => {
     await expect(cotizar).toHaveCount(4);
     for (const c of await cotizar.all()) await expect(c).toHaveAttribute('href', WA);
   });
+
+  test('las secciones se ven aunque no haya animaciones', async ({ page }) => {
+    await page.goto('/');
+    for (const e of await page.locator('[data-revelar]').all()) expect(await e.evaluate(x => getComputedStyle(x).opacity)).toBe('1');
+  });
 });
 
 test('sin scroll horizontal en el celular', async ({ page }) => {
@@ -87,9 +92,33 @@ test('sin scroll horizontal en el celular', async ({ page }) => {
   }
 });
 
-test('el pie enlaza al bloque «Hecho por» en cada idioma', async ({ page }) => {
+test('el pie lleva el logo completo, contacto y ya no enlaza al crédito', async ({ page }) => {
+  for (const url of ['/', '/en/']) {
+    await page.goto(url);
+    const pie = page.locator('footer');
+    await expect(pie.getByRole('img', { name: 'JM PrimeTech' })).toBeVisible();
+    await expect(pie.locator('a[href^="https://wa.me/50686877280"]')).toHaveCount(1);
+    await expect(pie.locator('a[href*="hecho-por"], a[href*="made-by"]')).toHaveCount(0);
+    await expect(pie.locator('a[href$="#servicios"]')).toHaveCount(1);
+  }
+});
+
+test('las secciones aparecen al bajar y el encabezado cambia al hacer scroll', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('footer a[href="/hecho-por/"]')).toHaveCount(1);
-  await page.goto('/en/');
-  await expect(page.locator('footer a[href="/en/made-by/"]')).toHaveCount(1);
+  await expect(page.locator('html')).toHaveClass(/anima/);
+  const ultima = page.locator('[data-revelar]').last();
+  await expect(ultima).not.toHaveClass(/visible/);
+  await ultima.scrollIntoViewIfNeeded();
+  await expect(ultima).toHaveClass(/visible/);
+  await expect(page.locator('.encabezado')).toHaveClass(/con-sombra/);
+});
+
+test('con movimiento reducido todo se ve sin animar', async ({ browser }) => {
+  const ctx = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await ctx.newPage();
+  await page.goto('/');
+  await expect(page.locator('html')).not.toHaveClass(/anima/);
+  const op = await page.locator('[data-revelar]').last().evaluate(e => getComputedStyle(e).opacity);
+  expect(op).toBe('1');
+  await ctx.close();
 });

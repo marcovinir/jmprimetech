@@ -34,7 +34,13 @@ const inicio = homePath(lang);
 </header>
 
 <style>
-  .encabezado { position: sticky; top: 0; z-index: 20; background: rgb(255 255 255 / .92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--borde); }
+  .encabezado { position: sticky; top: 0; z-index: 20; background: rgb(255 255 255 / .92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--borde); transition: box-shadow .3s, background .3s; }
+  .encabezado.con-sombra { background: rgb(255 255 255 / .97); box-shadow: 0 6px 24px rgb(6 36 74 / .08); }
+  .marca img { transition: transform .3s; }
+  .marca:hover img { transform: scale(1.04); }
+  nav a { position: relative; }
+  nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; border-radius: 2px; background: var(--electrico); transform: scaleX(0); transform-origin: left; transition: transform .25s; }
+  nav a:hover::after { transform: scaleX(1); }
   .fila { display: flex; align-items: center; gap: 1.5rem; min-height: 68px; }
   .marca img { height: 34px; width: auto; }
   nav { display: flex; gap: 1.75rem; margin-left: auto; }

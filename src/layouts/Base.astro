@@ -45,8 +45,25 @@ const ogAlt = lang === 'en' ? 'JM PrimeTech, websites for small businesses' : 'J
     <meta name="twitter:image" content={ogImage} />
     {Object.entries(pairs).map(([l, path]) => <link rel="alternate" hreflang={l} href={new URL(path, Astro.site)} />)}
     <link rel="alternate" hreflang="x-default" href={new URL(pairs.es, Astro.site)} />
+    {/* Las animaciones solo se activan con JS y si la persona no pidió menos movimiento: sin esta clase todo se ve quieto. */}
+    <script is:inline>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anima');</script>
   </head>
   <body>
     <slot />
+    <script>
+      const encabezado = document.querySelector('.encabezado');
+      const sombra = () => encabezado?.classList.toggle('con-sombra', scrollY > 8);
+      addEventListener('scroll', sombra, { passive: true });
+      sombra();
+      const revelar = document.querySelectorAll('[data-revelar]');
+      if (document.documentElement.classList.contains('anima') && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver(entradas => {
+          for (const e of entradas) if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+        }, { rootMargin: '0px 0px -8% 0px', threshold: .12 });
+        revelar.forEach(el => io.observe(el));
+      } else {
+        document.documentElement.classList.remove('anima');
+      }
+    </script>
   </body>
 </html>

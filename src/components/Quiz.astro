@@ -14,7 +14,7 @@ const datos = JSON.stringify({ quiz: q, paquetes, numero: WHATSAPP_NUMERO });
 ---
 
 <section id="quiz" class="quiz seccion" hidden data-quiz={datos} aria-labelledby="quiz-title">
-  <div class="contenedor">
+  <div class="contenedor" data-revelar>
   <p class="kicker">{q.kicker}</p>
   <h2 id="quiz-title">{q.title}</h2>
   <p class="sub">{q.lead}</p>

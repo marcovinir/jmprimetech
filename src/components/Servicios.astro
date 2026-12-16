@@ -12,13 +12,15 @@ const nombreTrabajo = Object.fromEntries(trabajos[lang].map(t => [t.id, t.name])
 
 <section id="servicios" class="seccion seccion-alt" aria-labelledby="servicios-title">
   <div class="contenedor">
+    <div data-revelar>
     <p class="kicker">{s.serviciosTitle}</p>
     <h2 id="servicios-title">{lang === 'es' ? 'Lo que podemos hacer por tu negocio' : 'What we can build for your business'}</h2>
+    </div>
     <p class="sub">{s.serviciosLead}</p>
 
     <div class="grid">
-      {s.servicios.map(p => (
-        <article id={`servicio-${p.id}`} class:list={['servicio', { destacado: p.featured }]}>
+      {s.servicios.map((p, i) => (
+        <article id={`servicio-${p.id}`} class:list={['servicio', { destacado: p.featured }]} data-revelar style={`--i:${i}`}>
           {p.featured && <span class="badge">{s.featuredLabel}</span>}
           <h3>{p.name}</h3>
           <p class="para">{p.forWho}</p>
@@ -40,7 +42,8 @@ const nombreTrabajo = Object.fromEntries(trabajos[lang].map(t => [t.id, t.name])
 
 <style>
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.1rem; margin-top: 2rem; }
-  .servicio { position: relative; display: flex; flex-direction: column; padding: 1.5rem; border-radius: var(--radio); background: #fff; border: 1px solid var(--borde); transition: box-shadow .3s, border-color .3s; }
+  .servicio { position: relative; display: flex; flex-direction: column; padding: 1.5rem; border-radius: var(--radio); background: #fff; border: 1px solid var(--borde); transition: opacity .65s ease, transform .65s cubic-bezier(.2, .7, .2, 1), translate .3s ease, box-shadow .3s, border-color .3s; transition-delay: calc(var(--i, 0) * 90ms), calc(var(--i, 0) * 90ms), 0s, 0s, 0s; }
+  .servicio:hover { translate: 0 -4px; }
   .servicio.destacado { border-color: var(--electrico); box-shadow: 0 16px 40px rgb(4 89 224 / .12); }
   :global(.servicio.highlight) { border-color: var(--electrico); box-shadow: 0 0 0 4px var(--electrico-suave); }
   .badge { position: absolute; top: -.7rem; left: 1.25rem; padding: .2rem .7rem; border-radius: 999px; background: var(--electrico); color: #fff; font-size: .75rem; font-weight: 700; }

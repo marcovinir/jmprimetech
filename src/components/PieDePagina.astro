@@ -1,22 +1,73 @@
 ---
-import { hechoPorPath, type Lang } from '../data';
+import { Image } from 'astro:assets';
+import logo from '../assets/marca/logo-blanco.png';
+import { homePath, type Lang } from '../data';
+import { servicios } from '../data/servicios';
+import { enlaceWhatsapp } from '../data/marca';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
+const s = servicios[lang];
+const inicio = homePath(lang);
+const otro: Lang = lang === 'es' ? 'en' : 'es';
 const año = new Date().getFullYear();
+const t = lang === 'es'
+  ? { lema: 'Páginas web para negocios pequeños. Las cotizamos contigo, las dejamos listas para el celular y te acompañamos después de publicar.', explora: 'Explora', proceso: 'Cómo trabajamos', preguntas: 'Preguntas', hablemos: 'Hablemos', nota: 'Cotización sin compromiso.', idioma: 'English' }
+  : { lema: 'Websites for small businesses. We quote them with you, make them work great on phones and stay with you after launch.', explora: 'Explore', proceso: 'How we work', preguntas: 'FAQ', hablemos: 'Let’s talk', nota: 'No-commitment quote.', idioma: 'Español' };
 ---
 
 <footer class="pie">
-  <div class="contenedor fila">
+  <div class="contenedor rejilla">
+    <div class="marca">
+      <a href={inicio} aria-label="JM PrimeTech">
+        <Image src={logo} alt="JM PrimeTech" height={44} densities={[1, 2]} />
+      </a>
+      <p>{t.lema}</p>
+    </div>
+    <nav aria-label={t.explora}>
+      <h2>{t.explora}</h2>
+      <a href={`${inicio}#servicios`}>{s.nav.servicios}</a>
+      <a href={`${inicio}#trabajos`}>{s.nav.trabajos}</a>
+      <a href={`${inicio}#proceso`}>{t.proceso}</a>
+      <a href={`${inicio}#preguntas`}>{t.preguntas}</a>
+    </nav>
+    <div class="contacto">
+      <h2>{t.hablemos}</h2>
+      <a class="wa" href={enlaceWhatsapp(s.whatsappText)} target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+        <span>WhatsApp<small>+506 8687 7280</small></span>
+      </a>
+      <p>{t.nota}</p>
+    </div>
+  </div>
+  <div class="contenedor base">
     <p>JM PrimeTech · {año}</p>
-    <a href={hechoPorPath(lang)}>{lang === 'es' ? '¿Hicimos tu página? Pon el «Hecho por JM PrimeTech»' : 'Did we build your site? Add “Made by JM PrimeTech”'}</a>
+    <a href={homePath(otro)} hreflang={otro} lang={otro}>{t.idioma}</a>
   </div>
 </footer>
 
 <style>
-  .pie { border-top: 1px solid var(--borde); padding: 1.75rem 0 6rem; color: var(--texto-suave); font-size: .9rem; }
-  .fila { display: flex; flex-wrap: wrap; gap: .75rem 2rem; justify-content: space-between; align-items: center; }
-  p { margin: 0; }
-  a { color: var(--texto-suave); }
-  a:hover { color: var(--electrico); }
+  .pie { position: relative; background: #041a36; color: #b9c7de; padding: 3.5rem 0 6rem; font-size: .93rem; }
+  .pie::before { content: ''; position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, transparent, var(--electrico), transparent); }
+  .rejilla { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 2.5rem; }
+  .marca img { height: 44px; width: auto; display: block; }
+  .marca p { margin: 1.1rem 0 0; max-width: 40ch; line-height: 1.6; }
+  h2 { color: #fff; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; margin: .4rem 0 1rem; }
+  nav { display: flex; flex-direction: column; gap: .55rem; }
+  a { color: #b9c7de; text-decoration: none; transition: color .2s; }
+  nav a { width: fit-content; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: color .2s, background-size .25s; }
+  nav a:hover, .base a:hover { color: #fff; background-size: 100% 1px; }
+  .wa { display: inline-flex; align-items: center; gap: .75rem; padding: .7rem 1rem .7rem .8rem; border-radius: 14px; background: rgb(255 255 255 / .06); border: 1px solid rgb(255 255 255 / .12); color: #fff; font-weight: 650; transition: background .2s, transform .2s, border-color .2s; }
+  .wa:hover { background: rgb(37 211 102 / .14); border-color: #25d366; transform: translateY(-2px); }
+  .wa svg { width: 28px; height: 28px; color: #25d366; flex: none; }
+  .wa span { display: flex; flex-direction: column; line-height: 1.25; }
+  .wa small { font-weight: 500; color: #b9c7de; font-size: .85rem; }
+  .contacto p { margin: .8rem 0 0; font-size: .86rem; }
+  .base { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 2.75rem; padding-top: 1.25rem; border-top: 1px solid rgb(255 255 255 / .1); font-size: .85rem; }
+  .base p { margin: 0; }
+  @media (max-width: 760px) {
+    .rejilla { grid-template-columns: 1fr 1fr; }
+    .marca { grid-column: 1 / -1; }
+  }
+  @media (max-width: 420px) { .rejilla { grid-template-columns: 1fr; } }
 </style>

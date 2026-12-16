@@ -40,3 +40,14 @@ h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 .5em; }
 .seccion-alt { background: var(--fondo-alt); }
 .seccion h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); }
 .sub { color: var(--texto-suave); max-width: 62ch; margin: 0; }
+
+/* Animaciones ligeras. Solo con html.anima (JS activo y sin «reducir movimiento»). */
+@keyframes subir { from { opacity: 0; transform: translateY(16px); } }
+@keyframes aparecer { from { opacity: 0; } }
+@keyframes bajar { from { opacity: 0; transform: translateY(-100%); } }
+.anima .encabezado { animation: bajar .55s cubic-bezier(.2, .7, .2, 1) both; }
+.anima [data-revelar] { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--i, 0) * 90ms); }
+.anima [data-revelar].visible { opacity: 1; transform: none; }
+.boton { transition: background .2s, transform .2s, box-shadow .2s; }
+.boton:hover { box-shadow: 0 8px 20px rgb(4 89 224 / .22); }
+.boton-wa:hover { box-shadow: 0 8px 20px rgb(37 211 102 / .28); }

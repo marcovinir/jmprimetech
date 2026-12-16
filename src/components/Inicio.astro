@@ -24,7 +24,7 @@ const wa = enlaceWhatsapp(s.whatsappText);
   <main>
     <section class="portada">
       <div class="contenedor rejilla">
-        <div>
+        <div class="texto-portada">
           <p class="kicker">{s.kicker}</p>
           <h1>{s.title}</h1>
           <p class="lead">{s.lead}</p>
@@ -46,24 +46,26 @@ const wa = enlaceWhatsapp(s.whatsappText);
     <Servicios lang={lang} />
     <Trabajos lang={lang} />
 
-    <section class="seccion seccion-alt" aria-labelledby="proceso-title">
+    <section id="proceso" class="seccion seccion-alt" aria-labelledby="proceso-title">
       <div class="contenedor">
+        <div data-revelar>
         <p class="kicker">{s.processTitle}</p>
         <h2 id="proceso-title">{lang === 'es' ? 'De la idea a tu página publicada' : 'From idea to your live site'}</h2>
+        </div>
         <ol class="pasos">
           {s.process.map((p, i) => (
-            <li><span class="num">{String(i + 1).padStart(2, '0')}</span><h3>{p.title}</h3><p>{p.text}</p></li>
+            <li data-revelar style={`--i:${i}`}><span class="num">{String(i + 1).padStart(2, '0')}</span><h3>{p.title}</h3><p>{p.text}</p></li>
           ))}
         </ol>
         <p class="pago">{s.paymentNote}</p>
       </div>
     </section>
 
-    <section class="seccion" aria-labelledby="faq-title">
+    <section id="preguntas" class="seccion" aria-labelledby="faq-title">
       <div class="contenedor estrecho">
-        <h2 id="faq-title">{s.faqTitle}</h2>
-        {s.faq.map(f => (
-          <details>
+        <h2 id="faq-title" data-revelar>{s.faqTitle}</h2>
+        {s.faq.map((f, i) => (
+          <details data-revelar style={`--i:${Math.min(i, 4)}`}>
             <summary>{f.q}</summary>
             <p>{f.a}</p>
           </details>
@@ -72,7 +74,7 @@ const wa = enlaceWhatsapp(s.whatsappText);
     </section>
 
     <section id="contacto" class="cierre" aria-labelledby="contacto-title">
-      <div class="contenedor">
+      <div class="contenedor" data-revelar>
         <h2 id="contacto-title">{s.closingTitle}</h2>
         <p>{s.closingText}</p>
         <a class="boton boton-wa" href={wa} target="_blank" rel="noopener">{s.ctaWhatsapp}</a>
@@ -92,6 +94,20 @@ const wa = enlaceWhatsapp(s.whatsappText);
   .confianza { list-style: none; padding: 0; margin: 1.75rem 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem 1.5rem; font-size: .92rem; font-weight: 550; }
   .confianza li { padding-left: 1.4rem; position: relative; }
   .confianza li::before { content: ''; position: absolute; left: 0; top: .45em; width: .7rem; height: .7rem; border-radius: 3px; background: var(--electrico); }
+  .anima .texto-portada > * { animation: subir .7s cubic-bezier(.2, .7, .2, 1) both; }
+  .anima .texto-portada > :nth-child(2) { animation-delay: .08s; }
+  .anima .texto-portada > :nth-child(3) { animation-delay: .16s; }
+  .anima .texto-portada > :nth-child(4) { animation-delay: .24s; }
+  .anima .texto-portada > :nth-child(5) { animation-delay: .32s; }
+  .anima .vitrina { animation: aparecer .9s .2s ease both; }
+  .anima .vitrina :global(.frente) { animation: flotar-frente 7s 1.2s ease-in-out infinite; }
+  .anima .vitrina :global(.atras) { animation: flotar-atras 8s 1.2s ease-in-out infinite; }
+  .anima .arco path { stroke-dasharray: 520; animation: trazar 1.4s .5s ease-out both; }
+  @keyframes flotar-frente { 50% { transform: rotate(-2deg) translateY(-8px); } }
+  @keyframes flotar-atras { 50% { transform: rotate(3deg) translateY(6px); } }
+  @keyframes trazar { from { stroke-dashoffset: 520; } }
+  .pasos li { transition: opacity .65s ease, transform .65s cubic-bezier(.2, .7, .2, 1), translate .3s ease, box-shadow .3s, border-color .3s; transition-delay: calc(var(--i, 0) * 90ms), calc(var(--i, 0) * 90ms), 0s, 0s, 0s; }
+  .pasos li:hover { border-color: var(--electrico); box-shadow: 0 10px 24px rgb(6 36 74 / .08); }
   .vitrina { position: relative; aspect-ratio: 1 / .9; color: var(--electrico); }
   .vitrina :global(.pantalla) { position: absolute; width: 78%; height: auto; border-radius: 12px; border: 1px solid var(--borde); box-shadow: 0 24px 50px rgb(6 36 74 / .18); }
   .vitrina :global(.atras) { top: 0; right: 0; transform: rotate(3deg); opacity: .95; }
