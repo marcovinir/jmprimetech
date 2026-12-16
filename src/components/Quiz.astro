@@ -1,0 +1,151 @@
+---
+// Quiz de 4 preguntas que recomienda un servicio. Sin JavaScript queda oculto y la página sigue completa.
+import type { Lang } from '../data';
+import { quiz } from '../data/quiz';
+import { servicios } from '../data/servicios';
+import { WHATSAPP_NUMERO } from '../data/marca';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const q = quiz[lang];
+const s = servicios[lang];
+const paquetes = Object.fromEntries(s.servicios.map(p => [p.id, { name: p.name }]));
+const datos = JSON.stringify({ quiz: q, paquetes, numero: WHATSAPP_NUMERO });
+---
+
+<section id="quiz" class="quiz seccion" hidden data-quiz={datos} aria-labelledby="quiz-title">
+  <div class="contenedor">
+  <p class="kicker">{q.kicker}</p>
+  <h2 id="quiz-title">{q.title}</h2>
+  <p class="sub">{q.lead}</p>
+
+  <div class="tarjeta">
+    <div class="steps">
+      {q.questions.map((p, i) => (
+        <div class="step" data-step={i} hidden={i > 0} role="group" aria-labelledby={`quiz-q-${p.id}`}>
+          <p class="progress">{q.progress.replace('{n}', String(i + 1)).replace('{total}', String(q.questions.length))}</p>
+          <div class="bar" aria-hidden="true"><span style={`width: ${((i + 1) / q.questions.length) * 100}%`}></span></div>
+          <h3 id={`quiz-q-${p.id}`}>{p.q}</h3>
+          <div class="options">
+            {p.options.map(o => (
+              <button type="button" class="option" data-question={p.id} data-option={o.id}>{o.label}</button>
+            ))}
+          </div>
+          {i > 0 && <button type="button" class="back">{q.back}</button>}
+        </div>
+      ))}
+    </div>
+
+    <div class="result" hidden aria-live="polite">
+      <p class="progress">{q.resultKicker}</p>
+      <h3 class="result-title" tabindex="-1"></h3>
+      <ul class="notes"></ul>
+      <div class="result-actions">
+        <a class="boton boton-wa result-wa" href="#" target="_blank" rel="noopener">{q.talk}</a>
+        <a class="boton boton-claro result-see" href="#servicios">{q.seePackage}</a>
+      </div>
+      <button type="button" class="restart">{q.restart}</button>
+    </div>
+  </div>
+  </div>
+</section>
+
+<script>
+  import { recomendar, type Quiz } from '../data/quiz';
+
+  type Datos = { quiz: Quiz; paquetes: Record<string, { name: string }>; numero: string };
+
+  for (const raiz of document.querySelectorAll<HTMLElement>('[data-quiz]')) {
+    const { quiz, paquetes, numero } = JSON.parse(raiz.dataset.quiz!) as Datos;
+    const pasos = [...raiz.querySelectorAll<HTMLElement>('.step')];
+    const resultado = raiz.querySelector<HTMLElement>('.result')!;
+    const respuestas: Record<string, string> = {};
+    let actual = 0;
+
+    const mostrar = (i: number) => {
+      actual = i;
+      pasos.forEach((p, j) => (p.hidden = j !== i));
+      resultado.hidden = true;
+      pasos[i].querySelector<HTMLButtonElement>('.option')?.focus({ preventScroll: true });
+    };
+
+    const opcion = (pregunta: string, id: string) =>
+      quiz.questions.find(p => p.id === pregunta)?.options.find(o => o.id === id);
+
+    const terminar = () => {
+      const id = recomendar(quiz, respuestas);
+      const paquete = paquetes[id];
+      pasos.forEach(p => (p.hidden = true));
+      resultado.hidden = false;
+
+      const titulo = resultado.querySelector<HTMLElement>('.result-title')!;
+      titulo.textContent = quiz.resultTitle.replace('{paquete}', paquete.name);
+
+      const notas = resultado.querySelector('.notes')!;
+      notas.replaceChildren();
+      for (const p of quiz.questions) {
+        const nota = opcion(p.id, respuestas[p.id])?.note;
+        if (!nota) continue;
+        const li = document.createElement('li');
+        li.textContent = nota;
+        notas.append(li);
+      }
+
+      const mensaje = quiz.whatsapp
+        .replace('{negocio}', opcion('negocio', respuestas.negocio)?.short ?? '')
+        .replace('{meta}', opcion('meta', respuestas.meta)?.short ?? '')
+        .replace('{paquete}', paquete.name);
+      resultado.querySelector<HTMLAnchorElement>('.result-wa')!.href = `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`;
+      resultado.querySelector<HTMLAnchorElement>('.result-see')!.href = `#servicio-${id}`;
+      resultado.dataset.paquete = id;
+      titulo.focus({ preventScroll: true });
+    };
+
+    raiz.addEventListener('click', e => {
+      const boton = (e.target as HTMLElement).closest('button');
+      if (!boton) return;
+      if (boton.classList.contains('option')) {
+        respuestas[boton.dataset.question!] = boton.dataset.option!;
+        boton.parentElement!.querySelectorAll('.option').forEach(b => b.setAttribute('aria-pressed', String(b === boton)));
+        if (actual < pasos.length - 1) mostrar(actual + 1);
+        else terminar();
+      } else if (boton.classList.contains('back')) {
+        mostrar(Math.max(0, actual - 1));
+      } else if (boton.classList.contains('restart')) {
+        for (const k of Object.keys(respuestas)) delete respuestas[k];
+        raiz.querySelectorAll('.option').forEach(b => b.removeAttribute('aria-pressed'));
+        mostrar(0);
+      }
+    });
+
+    // Al ir al servicio recomendado, se resalta un momento.
+    resultado.querySelector('.result-see')!.addEventListener('click', () => {
+      const destino = document.getElementById(`servicio-${resultado.dataset.paquete}`);
+      destino?.classList.add('highlight');
+      setTimeout(() => destino?.classList.remove('highlight'), 2400);
+    });
+
+    raiz.hidden = false;
+  }
+</script>
+
+<style>
+  .quiz[hidden] { display: none; }
+  .tarjeta { margin-top: 1.75rem; max-width: 780px; padding: clamp(1.25rem, 3vw, 2rem); border-radius: 20px; background: #fff; border: 1px solid var(--borde); box-shadow: 0 20px 50px rgb(6 36 74 / .08); }
+  .progress { font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--electrico); margin: 0; }
+  .bar { margin-top: .6rem; height: 5px; border-radius: 999px; background: var(--electrico-suave); overflow: hidden; }
+  .bar span { display: block; height: 100%; border-radius: inherit; background: var(--electrico); transition: width .4s; }
+  h3 { margin: 1.1rem 0 0; font-size: clamp(1.2rem, 2.4vw, 1.5rem); }
+  .options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-top: 1.1rem; }
+  .option { font: inherit; font-size: .95rem; line-height: 1.4; text-align: left; padding: 1rem 1.1rem; border-radius: 14px; border: 1px solid var(--borde); background: var(--fondo-alt); color: var(--texto); cursor: pointer; transition: border-color .2s, background .2s, transform .2s; }
+  .option:hover, .option:focus-visible { border-color: var(--electrico); background: var(--electrico-suave); transform: translateY(-1px); }
+  .option[aria-pressed='true'] { border-color: var(--electrico); background: var(--electrico-suave); }
+  .back, .restart { font: inherit; font-size: .9rem; margin-top: 1rem; padding: .35rem 0; background: none; border: 0; color: var(--texto-suave); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .back:hover, .restart:hover { color: var(--electrico); }
+  .result-title { outline: none; }
+  .notes { margin: 1rem 0 0; padding-left: 1.2rem; display: grid; gap: .5rem; color: var(--texto-suave); line-height: 1.55; }
+  .notes li::marker { color: var(--electrico); }
+  .result-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.4rem; }
+  .restart { display: block; }
+  @media (max-width: 640px) { .options { grid-template-columns: 1fr; } }
+</style>

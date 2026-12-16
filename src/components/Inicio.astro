@@ -1,0 +1,119 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Encabezado from './Encabezado.astro';
+import Quiz from './Quiz.astro';
+import Servicios from './Servicios.astro';
+import Trabajos from './Trabajos.astro';
+import PieDePagina from './PieDePagina.astro';
+import WhatsappFlotante from './WhatsappFlotante.astro';
+import glamping from '../assets/trabajos/glamping/inicio-1280.jpg';
+import garaje from '../assets/trabajos/garaje-ruta/inicio-1280.jpg';
+import type { Lang } from '../data';
+import { servicios } from '../data/servicios';
+import { enlaceWhatsapp } from '../data/marca';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = servicios[lang];
+const wa = enlaceWhatsapp(s.whatsappText);
+---
+
+<Base title={s.meta.title} description={s.meta.description} lang={lang}>
+  <Encabezado lang={lang} />
+  <main>
+    <section class="portada">
+      <div class="contenedor rejilla">
+        <div>
+          <p class="kicker">{s.kicker}</p>
+          <h1>{s.title}</h1>
+          <p class="lead">{s.lead}</p>
+          <div class="ctas">
+            <a class="boton boton-wa" href={wa} target="_blank" rel="noopener">{s.ctaWhatsapp}</a>
+            <a class="boton boton-claro" href="#servicios">{s.ctaServicios}</a>
+          </div>
+          <ul class="confianza">{s.trust.map(t => <li>{t}</li>)}</ul>
+        </div>
+        <div class="vitrina" aria-hidden="true">
+          <Image class="pantalla atras" src={garaje} alt="" widths={[480, 760]} sizes="380px" loading="eager" />
+          <Image class="pantalla frente" src={glamping} alt="" widths={[480, 760]} sizes="380px" loading="eager" />
+          <svg class="arco" viewBox="0 0 400 80" preserveAspectRatio="none"><path d="M4 40 C120 92 300 70 396 6" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" /></svg>
+        </div>
+      </div>
+    </section>
+
+    <Quiz lang={lang} />
+    <Servicios lang={lang} />
+    <Trabajos lang={lang} />
+
+    <section class="seccion seccion-alt" aria-labelledby="proceso-title">
+      <div class="contenedor">
+        <p class="kicker">{s.processTitle}</p>
+        <h2 id="proceso-title">{lang === 'es' ? 'De la idea a tu página publicada' : 'From idea to your live site'}</h2>
+        <ol class="pasos">
+          {s.process.map((p, i) => (
+            <li><span class="num">{String(i + 1).padStart(2, '0')}</span><h3>{p.title}</h3><p>{p.text}</p></li>
+          ))}
+        </ol>
+        <p class="pago">{s.paymentNote}</p>
+      </div>
+    </section>
+
+    <section class="seccion" aria-labelledby="faq-title">
+      <div class="contenedor estrecho">
+        <h2 id="faq-title">{s.faqTitle}</h2>
+        {s.faq.map(f => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section id="contacto" class="cierre" aria-labelledby="contacto-title">
+      <div class="contenedor">
+        <h2 id="contacto-title">{s.closingTitle}</h2>
+        <p>{s.closingText}</p>
+        <a class="boton boton-wa" href={wa} target="_blank" rel="noopener">{s.ctaWhatsapp}</a>
+      </div>
+    </section>
+  </main>
+  <PieDePagina lang={lang} />
+  <WhatsappFlotante lang={lang} />
+</Base>
+
+<style>
+  .portada { padding: clamp(3rem, 7vw, 5.5rem) 0 clamp(2.5rem, 6vw, 4.5rem); background: radial-gradient(70% 80% at 100% 0%, var(--electrico-suave), transparent 70%); overflow: hidden; }
+  .rejilla { display: grid; grid-template-columns: 1.1fr .9fr; gap: 3rem; align-items: center; }
+  h1 { font-size: clamp(2.1rem, 5vw, 3.5rem); font-weight: 800; color: var(--marino); }
+  .lead { font-size: 1.1rem; color: var(--texto-suave); max-width: 56ch; margin: 0; }
+  .ctas { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+  .confianza { list-style: none; padding: 0; margin: 1.75rem 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem 1.5rem; font-size: .92rem; font-weight: 550; }
+  .confianza li { padding-left: 1.4rem; position: relative; }
+  .confianza li::before { content: ''; position: absolute; left: 0; top: .45em; width: .7rem; height: .7rem; border-radius: 3px; background: var(--electrico); }
+  .vitrina { position: relative; aspect-ratio: 1 / .9; color: var(--electrico); }
+  .vitrina :global(.pantalla) { position: absolute; width: 78%; height: auto; border-radius: 12px; border: 1px solid var(--borde); box-shadow: 0 24px 50px rgb(6 36 74 / .18); }
+  .vitrina :global(.atras) { top: 0; right: 0; transform: rotate(3deg); opacity: .95; }
+  .vitrina :global(.frente) { bottom: 12%; left: 0; transform: rotate(-2deg); }
+  .arco { position: absolute; left: -4%; right: -4%; bottom: 0; width: 108%; height: 18%; }
+  .pasos { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; }
+  .pasos li { padding: 1.25rem; border-radius: var(--radio); background: #fff; border: 1px solid var(--borde); }
+  .num { font-weight: 800; color: var(--electrico); font-size: .9rem; }
+  .pasos h3 { font-size: 1.05rem; margin: .4rem 0 .3rem; }
+  .pasos p { margin: 0; font-size: .9rem; color: var(--texto-suave); }
+  .pago { margin: 1.25rem 0 0; color: var(--texto-suave); font-size: .92rem; }
+  .estrecho { max-width: 780px; }
+  details { border-bottom: 1px solid var(--borde); padding: 1rem 0; }
+  summary { cursor: pointer; font-weight: 650; font-size: 1.05rem; }
+  details p { margin: .6rem 0 0; color: var(--texto-suave); }
+  .cierre { background: var(--marino); color: #fff; padding: clamp(3.5rem, 8vw, 5.5rem) 0; text-align: center; }
+  .cierre h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+  .cierre p { color: #c9d6ec; max-width: 52ch; margin: 0 auto 1.75rem; }
+  @media (max-width: 960px) { .pasos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 860px) {
+    .rejilla { grid-template-columns: 1fr; }
+    .vitrina { max-width: 460px; width: 100%; margin-inline: auto; }
+  }
+  @media (max-width: 520px) { .confianza { grid-template-columns: 1fr; } .pasos { grid-template-columns: 1fr; } }
+</style>

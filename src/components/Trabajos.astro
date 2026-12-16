@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import type { Lang } from '../data';
+import { trabajos, etiquetaTipo } from '../data/trabajos';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const imagenes = import.meta.glob<{ default: ImageMetadata }>('../assets/trabajos/*/*.{png,jpg}', { eager: true });
+const imagen = (ruta: string) => imagenes[`../assets/trabajos/${ruta}`].default;
+const t = lang === 'es'
+  ? { kicker: 'Trabajos', title: 'Páginas que ya hicimos', lead: 'Algunas son de negocios reales y otras son proyectos de muestra con negocios ficticios, para que veas lo que se puede hacer.', ver: 'Ver la página' }
+  : { kicker: 'Work', title: 'Sites we have built', lead: 'Some are for real businesses and others are sample projects with fictional businesses, so you can see what is possible.', ver: 'Visit the site' };
+---
+
+<section id="trabajos" class="seccion" aria-labelledby="trabajos-title">
+  <div class="contenedor">
+    <p class="kicker">{t.kicker}</p>
+    <h2 id="trabajos-title">{t.title}</h2>
+    <p class="sub">{t.lead}</p>
+    <div class="grid">
+      {trabajos[lang].map(tr => (
+        <article class="trabajo">
+          <div class="foto">
+            <Image src={imagen(tr.imagen)} alt={tr.alt} widths={[560, 900]} sizes="(max-width: 760px) 100vw, 540px" />
+          </div>
+          <div class="texto">
+            <span class:list={['etiqueta', tr.tipo]}>{etiquetaTipo[lang][tr.tipo]}</span>
+            <h3>{tr.name}</h3>
+            <p>{tr.summary}</p>
+            <a class="ver" href={tr.href} target="_blank" rel="noopener">{t.ver} <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+  .trabajo { border-radius: var(--radio); overflow: hidden; border: 1px solid var(--borde); background: #fff; display: flex; flex-direction: column; }
+  .foto { aspect-ratio: 16 / 10; overflow: hidden; background: var(--fondo-alt); border-bottom: 1px solid var(--borde); }
+  .foto :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .5s; }
+  .trabajo:hover .foto :global(img) { transform: scale(1.03); }
+  .texto { padding: 1.25rem 1.4rem 1.5rem; display: flex; flex-direction: column; flex: 1; }
+  .etiqueta { align-self: flex-start; padding: .2rem .65rem; border-radius: 999px; font-size: .75rem; font-weight: 700; }
+  .etiqueta.real { background: #e3f6ea; color: #13643a; }
+  .etiqueta.listo { background: var(--electrico-suave); color: #0349b8; }
+  .etiqueta.muestra { background: #eef0f4; color: var(--texto-suave); }
+  h3 { margin: .75rem 0 .35rem; font-size: 1.2rem; }
+  p { margin: 0 0 1rem; color: var(--texto-suave); font-size: .95rem; }
+  .ver { margin-top: auto; font-weight: 650; text-decoration: none; }
+  .ver:hover { text-decoration: underline; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+</style>

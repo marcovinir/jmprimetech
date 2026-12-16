@@ -1,0 +1,22 @@
+---
+import { hechoPorPath, type Lang } from '../data';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const año = new Date().getFullYear();
+---
+
+<footer class="pie">
+  <div class="contenedor fila">
+    <p>JM PrimeTech · {año}</p>
+    <a href={hechoPorPath(lang)}>{lang === 'es' ? '¿Hicimos tu página? Pon el «Hecho por JM PrimeTech»' : 'Did we build your site? Add “Made by JM PrimeTech”'}</a>
+  </div>
+</footer>
+
+<style>
+  .pie { border-top: 1px solid var(--borde); padding: 1.75rem 0 6rem; color: var(--texto-suave); font-size: .9rem; }
+  .fila { display: flex; flex-wrap: wrap; gap: .75rem 2rem; justify-content: space-between; align-items: center; }
+  p { margin: 0; }
+  a { color: var(--texto-suave); }
+  a:hover { color: var(--electrico); }
+</style>

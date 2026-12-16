@@ -1,10 +1,10 @@
 :root {
-  --marino: #0b2447;
-  --electrico: #0b5fde;
-  --electrico-suave: #e8f0fd;
+  --marino: #06244a;
+  --electrico: #0459e0;
+  --electrico-suave: #eaf1fe;
   --fondo: #ffffff;
   --fondo-alt: #f5f7fb;
-  --texto: #0b2447;
+  --texto: #06244a;
   --texto-suave: #4a5a75;
   --borde: #dde3ee;
   --radio: 14px;
@@ -26,3 +26,17 @@ h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 .5em; }
 .contenedor { width: min(100% - 2.5rem, var(--ancho)); margin-inline: auto; }
 :focus-visible { outline: 3px solid var(--electrico); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+
+/* Botones */
+.boton { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .85rem 1.35rem; border-radius: 999px; background: var(--electrico); color: #fff; font-weight: 650; text-decoration: none; border: 1px solid var(--electrico); transition: background .2s, transform .2s; }
+.boton:hover { background: #0349b8; transform: translateY(-1px); }
+.boton-chico { padding: .55rem 1rem; font-size: .9rem; }
+.boton-claro { background: transparent; color: var(--marino); border-color: var(--borde); }
+.boton-claro:hover { background: var(--fondo-alt); }
+.boton-wa { background: #25d366; border-color: #25d366; color: #05260f; }
+.boton-wa:hover { background: #1fb457; }
+.kicker { font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--electrico); margin: 0 0 .75rem; }
+.seccion { padding: clamp(3.5rem, 8vw, 6rem) 0; }
+.seccion-alt { background: var(--fondo-alt); }
+.seccion h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); }
+.sub { color: var(--texto-suave); max-width: 62ch; margin: 0; }

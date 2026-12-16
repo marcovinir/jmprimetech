@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/marca/logo.png';
+import { homePath, type Lang } from '../data';
+import { servicios } from '../data/servicios';
+import { enlaceWhatsapp } from '../data/marca';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = servicios[lang];
+const otro: Lang = lang === 'es' ? 'en' : 'es';
+---
+
+<header class="encabezado">
+  <div class="contenedor fila">
+    <a class="marca" href={homePath(lang)} aria-label="JM PrimeTech">
+      <Image src={logo} alt="JM PrimeTech" height={40} densities={[1, 2]} loading="eager" />
+    </a>
+    <nav aria-label={lang === 'es' ? 'Principal' : 'Main'}>
+      <a href="#servicios">{s.nav.servicios}</a>
+      <a href="#trabajos">{s.nav.trabajos}</a>
+      <a href="#contacto">{s.nav.contacto}</a>
+    </nav>
+    <div class="acciones">
+      <a class="idioma" href={homePath(otro)} hreflang={otro} lang={otro}>{otro.toUpperCase()}</a>
+      <a class="boton boton-chico" href={enlaceWhatsapp(s.whatsappText)} target="_blank" rel="noopener">{lang === 'es' ? 'Cotizar' : 'Get a quote'}</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .encabezado { position: sticky; top: 0; z-index: 20; background: rgb(255 255 255 / .92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--borde); }
+  .fila { display: flex; align-items: center; gap: 1.5rem; min-height: 68px; }
+  .marca img { height: 34px; width: auto; }
+  nav { display: flex; gap: 1.75rem; margin-left: auto; }
+  nav a, .idioma { color: var(--texto); text-decoration: none; font-weight: 550; font-size: .95rem; }
+  nav a:hover, .idioma:hover { color: var(--electrico); }
+  .acciones { display: flex; align-items: center; gap: 1rem; }
+  @media (max-width: 760px) {
+    .fila { flex-wrap: wrap; gap: .25rem 1rem; padding: .6rem 0 .5rem; }
+    .acciones { margin-left: auto; }
+    .marca img { height: 28px; }
+    nav { order: 3; width: 100%; margin-left: 0; gap: 1.25rem; padding-top: .35rem; border-top: 1px solid var(--borde); }
+    nav a { font-size: .88rem; padding: .25rem 0; }
+  }
+</style>
