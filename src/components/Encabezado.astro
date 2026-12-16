@@ -5,10 +5,15 @@ import { homePath, type Lang } from '../data';
 import { servicios } from '../data/servicios';
 import { enlaceWhatsapp } from '../data/marca';
 
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+interface Props {
+  lang: Lang;
+  /** Página equivalente en el otro idioma; por defecto, la portada. */
+  otroHref?: string;
+}
+const { lang, otroHref } = Astro.props;
 const s = servicios[lang];
 const otro: Lang = lang === 'es' ? 'en' : 'es';
+const inicio = homePath(lang);
 ---
 
 <header class="encabezado">
@@ -17,12 +22,12 @@ const otro: Lang = lang === 'es' ? 'en' : 'es';
       <Image src={logo} alt="JM PrimeTech" height={40} densities={[1, 2]} loading="eager" />
     </a>
     <nav aria-label={lang === 'es' ? 'Principal' : 'Main'}>
-      <a href="#servicios">{s.nav.servicios}</a>
-      <a href="#trabajos">{s.nav.trabajos}</a>
-      <a href="#contacto">{s.nav.contacto}</a>
+      <a href={`${inicio}#servicios`}>{s.nav.servicios}</a>
+      <a href={`${inicio}#trabajos`}>{s.nav.trabajos}</a>
+      <a href={`${inicio}#contacto`}>{s.nav.contacto}</a>
     </nav>
     <div class="acciones">
-      <a class="idioma" href={homePath(otro)} hreflang={otro} lang={otro}>{otro.toUpperCase()}</a>
+      <a class="idioma" href={otroHref ?? homePath(otro)} hreflang={otro} lang={otro}>{otro.toUpperCase()}</a>
       <a class="boton boton-chico" href={enlaceWhatsapp(s.whatsappText)} target="_blank" rel="noopener">{lang === 'es' ? 'Cotizar' : 'Get a quote'}</a>
     </div>
   </div>

@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import Encabezado from './Encabezado.astro';
+import PieDePagina from './PieDePagina.astro';
+import { hechoPorPath, type Lang } from '../data';
+import { fragmentoHechoPor } from '../data/hechoPor';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const fragmento = fragmentoHechoPor(lang);
+const t = lang === 'es'
+  ? { title: 'Hecho por JM PrimeTech · Crédito para el footer', h1: 'Crédito «Hecho por JM PrimeTech»', lead: 'Copia este código y pégalo en el footer de las páginas que hacemos. Toma el color del texto que lo rodea, así combina con cualquier diseño.', muestra: 'Así se ve', codigo: 'Código', copiar: 'Copiar código', copiado: 'Copiado', volver: 'Volver al inicio', nota: 'Solo se agrega en páginas cuyo dueño dio permiso.' }
+  : { title: 'Made by JM PrimeTech · Footer credit', h1: '“Made by JM PrimeTech” credit', lead: 'Copy this code and paste it in the footer of the sites we build. It takes the color of the surrounding text, so it fits any design.', muestra: 'Preview', codigo: 'Code', copiar: 'Copy code', copiado: 'Copied', volver: 'Back to home', nota: 'Only add it to sites whose owner agreed.' };
+---
+
+<Base title={t.title} description={t.lead} lang={lang} pairs={{ es: hechoPorPath('es'), en: hechoPorPath('en') }} noindex>
+  <Encabezado lang={lang} otroHref={hechoPorPath(lang === 'es' ? 'en' : 'es')} />
+  <main class="seccion">
+    <div class="contenedor estrecho">
+      <h1>{t.h1}</h1>
+      <p class="sub">{t.lead}</p>
+
+      <h2>{t.muestra}</h2>
+      <div class="muestras">
+        <div class="muestra claro" set:html={fragmento} />
+        <div class="muestra oscuro" aria-hidden="true" set:html={fragmento.replace('<a ', '<a tabindex="-1" ')} />
+      </div>
+
+      <h2>{t.codigo}</h2>
+      <pre><code id="fragmento">{fragmento}</code></pre>
+      <button type="button" class="boton copiar" data-copiado={t.copiado}>{t.copiar}</button>
+      <p class="nota">{t.nota}</p>
+      <p><a href={lang === 'es' ? '/' : '/en/'}>{t.volver}</a></p>
+    </div>
+  </main>
+  <PieDePagina lang={lang} />
+</Base>
+
+<script>
+  const boton = document.querySelector<HTMLButtonElement>('.copiar')!;
+  const original = boton.textContent;
+  boton.addEventListener('click', async () => {
+    await navigator.clipboard.writeText(document.getElementById('fragmento')!.textContent ?? '');
+    boton.textContent = boton.dataset.copiado!;
+    setTimeout(() => (boton.textContent = original), 2000);
+  });
+</script>
+
+<style>
+  .estrecho { max-width: 780px; }
+  h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+  h2 { font-size: 1.1rem; margin-top: 2rem; }
+  .muestras { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .muestra { padding: 1.5rem; border-radius: var(--radio); border: 1px solid var(--borde); text-align: center; }
+  .claro { background: #fff; color: #222; }
+  .oscuro { background: var(--marino); color: #fff; }
+  pre { margin: 0; padding: 1rem; border-radius: var(--radio); background: var(--fondo-alt); border: 1px solid var(--borde); white-space: pre-wrap; word-break: break-all; font-size: .85rem; }
+  .copiar { margin-top: 1rem; font: inherit; font-weight: 650; cursor: pointer; }
+  .nota { color: var(--texto-suave); font-size: .9rem; }
+  @media (max-width: 520px) { .muestras { grid-template-columns: 1fr; } }
+</style>
