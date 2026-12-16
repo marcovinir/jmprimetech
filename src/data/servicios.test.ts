@@ -1,0 +1,41 @@
+import { expect, test } from 'vitest';
+import { servicios } from './servicios';
+
+const IDS = ['pagina', 'catalogo', 'reservas', 'medida'];
+
+test('los mismos 4 servicios en el mismo orden en los dos idiomas', () => {
+  expect(servicios.es.servicios.map(s => s.id)).toEqual(IDS);
+  expect(servicios.en.servicios.map(s => s.id)).toEqual(IDS);
+});
+
+test('sin precios, montos ni porcentajes de pago', () => {
+  const texto = JSON.stringify(servicios);
+  expect(texto).not.toMatch(/₡|colones|\b(Desde|From) [₡$]|\$\s?\d|\d\s?%|\bUSD\b/i);
+});
+
+test('habla como marca, no como Marco', () => {
+  const texto = JSON.stringify(servicios);
+  expect(texto).not.toMatch(/Marco/);
+  for (const l of ['es', 'en'] as const) {
+    const s = servicios[l];
+    expect(s.whatsappText).toBeTruthy();
+    expect(s.whatsappServicioText('X')).toContain('X');
+  }
+  expect(servicios.es.lead).toMatch(/\b(hacemos|te ayudamos)\b/i);
+  expect(servicios.es.lead).not.toMatch(/\b(hago|te enseño)\b/i);
+});
+
+test('cada servicio tiene botón de cotizar y tiempos', () => {
+  expect(servicios.es.quoteCta).toBe('Cotizar por WhatsApp');
+  expect(servicios.en.quoteCta).toBe('Get a quote on WhatsApp');
+  for (const l of ['es', 'en'] as const) for (const s of servicios[l].servicios) {
+    expect(s.time).toBeTruthy();
+    expect(s.includes.length).toBeGreaterThanOrEqual(3);
+  }
+});
+
+test('sin emojis ni palabras prohibidas', () => {
+  const texto = JSON.stringify(servicios);
+  expect(texto).not.toMatch(/\p{Extended_Pictographic}/u);
+  expect(texto).not.toMatch(/\b(agua|tierra|fuego|aire|water|earth|fire|air)\b/i);
+});
