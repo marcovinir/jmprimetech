@@ -15,7 +15,8 @@ interface Props {
 const { title, description, lang, pairs = { es: homePath('es'), en: homePath('en') }, noindex = false } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site);
 // Imagen al compartir el enlace; se genera con scripts/generate-og.mjs.
-const ogImage = new URL(`/og/jmprimetech-${lang}.png`, Astro.site);
+// La versión en el nombre obliga a WhatsApp y Facebook a bajar la imagen de nuevo cuando cambia.
+const ogImage = new URL(`/og/jmprimetech-v2-${lang}.png`, Astro.site);
 const ogAlt = lang === 'en' ? 'JM PrimeTech, websites and custom systems' : 'JM PrimeTech, páginas web y sistemas a la medida';
 ---
 

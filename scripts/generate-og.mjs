@@ -28,7 +28,7 @@ for (const [lang, t] of Object.entries(TEXTOS)) {
     <div><h1>${t.titulo}</h1><p>${t.sub}</p></div>
     <div class="barra"></div>
   </body></html>`);
-  await page.screenshot({ path: `public/og/jmprimetech-${lang}.png` });
-  console.log(`listo: public/og/jmprimetech-${lang}.png`);
+  await page.screenshot({ path: `public/og/jmprimetech-v2-${lang}.png` });
+  console.log(`listo: public/og/jmprimetech-v2-${lang}.png`);
 }
 await browser.close();
